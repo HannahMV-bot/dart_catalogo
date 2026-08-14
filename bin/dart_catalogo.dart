@@ -128,10 +128,38 @@ case '3':
   print('Producto actualizado correctamente.');
   break;
 
-      case '4':
-        print('\n--- ELIMINAR PRODUCTO ---');
-        print('Funcionalidad pendiente.');
-        break;
+case '4':
+  print('\n--- ELIMINAR PRODUCTO ---');
+
+  if (productos.isEmpty) {
+    print('No hay productos registrados.');
+    break;
+  }
+
+  for (int i = 0; i < productos.length; i++) {
+    print(
+      '${i + 1}. ${productos[i]['nombre']} '
+      '- Precio: \$${productos[i]['precio']} '
+      '- Cantidad: ${productos[i]['cantidad']}',
+    );
+  }
+
+  stdout.write('Ingrese el número del producto a eliminar: ');
+  int? indice = int.tryParse(stdin.readLineSync() ?? '');
+
+  if (indice == null || indice < 1 || indice > productos.length) {
+    print('Error: número de producto fuera de rango.');
+    break;
+  }
+
+  int posicion = indice - 1;
+
+  String nombreEliminado = productos[posicion]['nombre'];
+
+  productos.removeAt(posicion);
+
+  print('Producto "$nombreEliminado" eliminado correctamente.');
+  break;
 
       case '5':
         continuar = false;
