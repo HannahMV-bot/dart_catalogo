@@ -64,10 +64,69 @@ void main() {
         }
         break;
 
-      case '3':
-        print('\n--- ACTUALIZAR PRODUCTO ---');
-        print('Funcionalidad pendiente.');
-        break;
+case '3':
+  print('\n--- ACTUALIZAR PRODUCTO ---');
+
+  if (productos.isEmpty) {
+    print('No hay productos registrados.');
+    break;
+  }
+
+  for (int i = 0; i < productos.length; i++) {
+    print(
+      '${i + 1}. ${productos[i]['nombre']} '
+      '- Precio: \$${productos[i]['precio']} '
+      '- Cantidad: ${productos[i]['cantidad']}',
+    );
+  }
+
+  stdout.write('Ingrese el número del producto a actualizar: ');
+  int? indice = int.tryParse(stdin.readLineSync() ?? '');
+
+  if (indice == null || indice < 1 || indice > productos.length) {
+    print('Error: número de producto fuera de rango.');
+    break;
+  }
+
+  int posicion = indice - 1;
+
+  print('\nDeje vacío un dato si no desea modificarlo.');
+
+  stdout.write('Nuevo nombre: ');
+  String? nuevoNombre = stdin.readLineSync();
+
+  stdout.write('Nuevo precio: ');
+  String? precioEntrada = stdin.readLineSync();
+
+  stdout.write('Nueva cantidad: ');
+  String? cantidadEntrada = stdin.readLineSync();
+
+  if (nuevoNombre != null && nuevoNombre.trim().isNotEmpty) {
+    productos[posicion]['nombre'] = nuevoNombre.trim();
+  }
+
+  if (precioEntrada != null && precioEntrada.trim().isNotEmpty) {
+    double? nuevoPrecio = double.tryParse(precioEntrada);
+
+    if (nuevoPrecio != null && nuevoPrecio >= 0) {
+      productos[posicion]['precio'] = nuevoPrecio;
+    } else {
+      print('Precio inválido. Se conservará el precio anterior.');
+    }
+  }
+
+  if (cantidadEntrada != null && cantidadEntrada.trim().isNotEmpty) {
+    int? nuevaCantidad = int.tryParse(cantidadEntrada);
+
+    if (nuevaCantidad != null && nuevaCantidad >= 0) {
+      productos[posicion]['cantidad'] = nuevaCantidad;
+    } else {
+      print('Cantidad inválida. Se conservará la cantidad anterior.');
+    }
+  }
+
+  print('Producto actualizado correctamente.');
+  break;
 
       case '4':
         print('\n--- ELIMINAR PRODUCTO ---');
