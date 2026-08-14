@@ -55,11 +55,11 @@ void main() {
           print('No hay productos registrados.');
         } else {
           for (int i = 0; i < productos.length; i++) {
-            print(
-              '${i + 1}. ${productos[i]['nombre']} '
-              '- Precio: \$${productos[i]['precio']} '
-              '- Cantidad: ${productos[i]['cantidad']}',
-            );
+            print('\nProducto ${i + 1}');
+            print('Nombre: ${productos[i]['nombre']}');
+            print('Precio: \$${productos[i]['precio']}');
+            print('Cantidad disponible: ${productos[i]['cantidad']}');
+            print('-----------------------------');
           }
         }
         break;
